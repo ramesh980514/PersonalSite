@@ -388,8 +388,8 @@
             <div class="container">
                 <div class="section-header">
                     <span class="section-tag">Self-Hosted</span>
-                    <h2 class="section-title">Homelab & Media Infrastructure</h2>
-                    <p class="section-subtitle">Containerized home server running on HP Victus Stark Server & legacy Raspberry Pi 3B architecture.</p>
+                    <h2 class="section-title">Homelab & AI Infrastructure</h2>
+                    <p class="section-subtitle">Hybrid setup combining an RTX 3050 multi-agent command server with a lightweight Raspberry Pi 3B node.</p>
                 </div>
                 
                 <div class="homelab-layout-grid">
@@ -404,60 +404,175 @@
                                 <span class="host-os-tag">HP Victus RTX 3050 Node</span>
                             </div>
                             <p class="host-spec-desc">
-                                Stark Server core running on an <strong>HP Victus 15.6"</strong> mobile war-room setup (Intel Core i5, RTX 3050 4GB VRAM, 16GB RAM, Windows 11 + WSL2 Ubuntu 24.04), alongside legacy <strong>Raspberry Pi 3B</strong> architecture for distributed nodes.
+                                A 24/7 autonomous multi-agent home server running on an <strong>HP Victus 15.6"</strong> (Intel Core i5, RTX 3050 4GB VRAM, 16GB RAM) with <strong>Windows 11 + WSL2 Ubuntu 24.04</strong>, paired with a legacy <strong>Raspberry Pi 3B</strong> node for lightweight LAN services.
                             </p>
                             <ul class="host-spec-list">
                                 <li>
-                                    <span class="spec-name">Primary Hardware:</span>
-                                    <span class="spec-val">HP Victus (Intel i5, RTX 3050, 16GB RAM)</span>
+                                    <span class="spec-name">Hardware:</span>
+                                    <span class="spec-val">HP Victus (Intel i5, RTX 3050 4GB, 16GB RAM)</span>
                                 </li>
                                 <li>
-                                    <span class="spec-name">Base OS / Environment:</span>
+                                    <span class="spec-name">OS / Env:</span>
                                     <span class="spec-val">Windows 11 + WSL2 Ubuntu 24.04</span>
                                 </li>
                                 <li>
-                                    <span class="spec-name">System Layer:</span>
-                                    <span class="spec-val">Docker Engine & Multi-agent Stark Core</span>
+                                    <span class="spec-name">Core Stack:</span>
+                                    <span class="spec-val">Docker (stark-core, Home Assistant, Qdrant)</span>
                                 </li>
                                 <li>
-                                    <span class="spec-name">Legacy Node:</span>
-                                    <span class="spec-val">Raspberry Pi 3B (Retiring CasaOS layer)</span>
+                                    <span class="spec-name">Edge Node:</span>
+                                    <span class="spec-val">Raspberry Pi 3B (CasaOS / retiring layer)</span>
                                 </li>
                             </ul>
-                            
-                            <div class="download-action" style="margin-top: 32px;">
-                                <a href="assets/docs/Homelab_Media_Server_Documentation.pdf" download class="btn btn-primary btn-block">
-                                    Download Homelab Docs <i data-lucide="download"></i>
-                                </a>
+
+                            <div class="host-arch-section">
+                                <p class="host-spec-desc">
+                                    LangGraph-powered executive router with tiered memory (SQLite Blackboard + per-agent Qdrant vectors), hybrid local/cloud LLMs (Ollama + Gemini), voice I/O, React dashboard, and Android companion app.
+                                </p>
+                                <div class="project-tech-tags homelab-tech-tags">
+                                    <span>LangGraph</span>
+                                    <span>Home Assistant</span>
+                                    <span>Qdrant</span>
+                                    <span>Ollama / Gemini</span>
+                                    <span>Whisper / Piper</span>
+                                    <span>React</span>
+                                    <span>Android</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Column 2: Containers Fleet list -->
                     <div class="homelab-fleet-panel fade-in-up delay-1">
-                        <h3 class="fleet-title">Active Container Services</h3>
+                        <h3 class="fleet-title">Active Services & Multi-Agent Hub</h3>
                         
                         <div class="fleet-grid">
-                            <!-- Container 0: Stark Server -->
-                            <div class="glass-card container-card" style="border-color: rgba(0, 240, 255, 0.4);">
+                            <!-- Featured: Stark Server Multi-Agent Hub -->
+                            <div class="glass-card container-card container-card--featured">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Stark Server Multi-Agent Hub</h4>
                                     <div class="status-indicator">
-                                        <span class="status-ring active-ring"></span>
-                                        <span class="status-text">ONLINE</span>
+                                        <span class="status-ring online-ring"></span>
+                                        <span class="status-text status-text--cyan">ONLINE</span>
                                     </div>
-                                    <h4 class="container-card-title">Stark Server (HP Victus RTX 3050)</h4>
                                 </div>
-                                <p class="container-card-desc">Multi-agent AI command hub (Vision, JARVIS, F.R.I.D.A.Y., Ultron, E.D.I.T.H., DUM-E) integrated with Home Assistant, Emby, Qdrant, Whisper/Piper, and hybrid Gemini/Ollama.</p>
+                                <div class="agent-avatar-grid" aria-label="Stark Server multi-agent team">
+                                    <!-- Vision -->
+                                    <div class="agent-avatar-card agent-avatar-card--vision" title="Vision — Executive Supervisor & Task Planner">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#991b1b"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#b91c1c"/>
+                                                <rect x="3" y="6" width="1" height="4" fill="#22d3ee"/>
+                                                <rect x="12" y="6" width="1" height="4" fill="#22d3ee"/>
+                                                <rect x="7" y="3" width="2" height="2" fill="#facc15"/>
+                                                <rect x="5" y="7" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="9" y="7" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="6" y="11" width="4" height="1" fill="#7f1d1d"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">Vision</span>
+                                        <span class="agent-avatar-role">Supervisor</span>
+                                    </div>
+
+                                    <!-- Jarvis -->
+                                    <div class="agent-avatar-card agent-avatar-card--jarvis" title="Jarvis — Chief Software Engineer">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#4338ca"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#6366f1"/>
+                                                <rect x="5" y="3" width="6" height="8" fill="#facc15"/>
+                                                <rect x="6" y="2" width="4" height="2" fill="#eab308"/>
+                                                <rect x="5" y="6" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="9" y="6" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="6" y="10" width="4" height="2" fill="#ca8a04"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">Jarvis</span>
+                                        <span class="agent-avatar-role">Engineer</span>
+                                    </div>
+
+                                    <!-- F.R.I.D.A.Y. -->
+                                    <div class="agent-avatar-card agent-avatar-card--friday" title="F.R.I.D.A.Y. — Home Assistant & Portfolio Maintainer">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#b45309"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#d97706"/>
+                                                <rect x="5" y="2" width="6" height="2" fill="#f59e0b"/>
+                                                <rect x="5" y="6" width="2" height="2" fill="#fef3c7"/>
+                                                <rect x="9" y="6" width="2" height="2" fill="#fef3c7"/>
+                                                <rect x="6" y="10" width="4" height="1" fill="#fef3c7"/>
+                                                <rect x="7" y="11" width="2" height="1" fill="#fde68a"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">F.R.I.D.A.Y.</span>
+                                        <span class="agent-avatar-role">Home &amp; Site</span>
+                                    </div>
+
+                                    <!-- Ultron -->
+                                    <div class="agent-avatar-card agent-avatar-card--ultron" title="Ultron — Security Head & Threat Monitoring">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="3" y="2" width="10" height="12" fill="#475569"/>
+                                                <rect x="4" y="3" width="8" height="10" fill="#64748b"/>
+                                                <rect x="6" y="2" width="4" height="2" fill="#94a3b8"/>
+                                                <rect x="4" y="6" width="3" height="2" fill="#f43f5e"/>
+                                                <rect x="9" y="6" width="3" height="2" fill="#f43f5e"/>
+                                                <rect x="5" y="10" width="6" height="2" fill="#1e293b"/>
+                                                <rect x="6" y="10" width="1" height="2" fill="#9f1239"/>
+                                                <rect x="9" y="10" width="1" height="2" fill="#9f1239"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">Ultron</span>
+                                        <span class="agent-avatar-role">Security</span>
+                                    </div>
+
+                                    <!-- E.D.I.T.H. -->
+                                    <div class="agent-avatar-card agent-avatar-card--edith" title="E.D.I.T.H. — Schedules, Calendar & Routines">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#065f46"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#047857"/>
+                                                <rect x="3" y="6" width="4" height="3" fill="#10b981"/>
+                                                <rect x="9" y="6" width="4" height="3" fill="#10b981"/>
+                                                <rect x="7" y="7" width="2" height="1" fill="#a7f3d0"/>
+                                                <rect x="4" y="6" width="1" height="1" fill="#ecfdf5"/>
+                                                <rect x="10" y="6" width="1" height="1" fill="#ecfdf5"/>
+                                                <rect x="6" y="11" width="4" height="1" fill="#a7f3d0"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">E.D.I.T.H.</span>
+                                        <span class="agent-avatar-role">Routines</span>
+                                    </div>
+
+                                    <!-- DUM-E -->
+                                    <div class="agent-avatar-card agent-avatar-card--dume" title="DUM-E — GPU, Docker & Filesystem Ops">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="7" y="1" width="2" height="2" fill="#60a5fa"/>
+                                                <rect x="3" y="3" width="10" height="10" fill="#1d4ed8"/>
+                                                <rect x="4" y="4" width="8" height="8" fill="#2563eb"/>
+                                                <rect x="5" y="6" width="2" height="3" fill="#eff6ff"/>
+                                                <rect x="9" y="6" width="2" height="3" fill="#eff6ff"/>
+                                                <rect x="5" y="7" width="1" height="1" fill="#1e3a8a"/>
+                                                <rect x="9" y="7" width="1" height="1" fill="#1e3a8a"/>
+                                                <rect x="6" y="10" width="4" height="1" fill="#93c5fd"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">DUM-E</span>
+                                        <span class="agent-avatar-role">Infra</span>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Container 1: Pi-hole -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Pi-hole</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">Pi-hole</h4>
                                 </div>
                                 <p class="container-card-desc">Network-wide ad-blocking DNS server, screening telemetry requests and tracking domains locally.</p>
                             </div>
@@ -465,11 +580,11 @@
                             <!-- Container 2: Uptime Kuma -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Uptime Kuma</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">Uptime Kuma</h4>
                                 </div>
                                 <p class="container-card-desc">Self-hosted monitoring tool providing ping-status verification, latency logs, and uptime graphs.</p>
                             </div>
@@ -477,11 +592,11 @@
                             <!-- Container 3: Tailscale -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Tailscale</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">Tailscale</h4>
                                 </div>
                                 <p class="container-card-desc">Mesh VPN service enabling encrypted tunnel connections for secure remote access without open ports.</p>
                             </div>
@@ -489,11 +604,11 @@
                             <!-- Container 4: Emby -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">EMBY</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">EMBY</h4>
                                 </div>
                                 <p class="container-card-desc">Media streaming server cataloging locally stored films, audio tracks, and photos for home network playback.</p>
                             </div>
@@ -502,16 +617,16 @@
                 </div>
                 
                 <!-- Quick Info Grids (Design Principles) -->
-                <div class="homelab-info-grid fade-in-up delay-2" style="margin-top: 48px;">
+                <div class="homelab-info-grid fade-in-up delay-2">
                     <div class="glass-card info-item-card">
-                        <i data-lucide="zap" class="info-icon"></i>
-                        <h4>Low-Power</h4>
-                        <p>Optimized containers running efficiently on a low-energy Raspberry Pi 3B architecture.</p>
+                        <i data-lucide="cpu" class="info-icon"></i>
+                        <h4>Hybrid Compute</h4>
+                        <p>GPU-accelerated AI workloads on RTX 3050 paired with low-power LAN services on Raspberry Pi 3B.</p>
                     </div>
                     <div class="glass-card info-item-card">
                         <i data-lucide="server" class="info-icon"></i>
                         <h4>Self-Hosted</h4>
-                        <p>Independent hosting environment utilizing Docker containers for reliable isolation.</p>
+                        <p>Isolated Docker stack with local SQLite checkpoints, Qdrant vector memory, and Home Assistant.</p>
                     </div>
                     <div class="glass-card info-item-card">
                         <i data-lucide="shield-alert" class="info-icon"></i>
@@ -524,6 +639,11 @@
                         <p>Encrypted VPN connection routing via Tailscale and secure Cloudflare Tunnels.</p>
                     </div>
                 </div>
+
+                <p class="homelab-maintainer-note">
+                    <i data-lucide="bot"></i>
+                    <span>Maintained by Stark Server Agent <strong>F.R.I.D.A.Y.</strong></span>
+                </p>
             </div>
         </section>
 
