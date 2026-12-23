@@ -1660,59 +1660,7 @@ html.light-theme .theme-toggle:hover {
     font-family: 'JetBrains Mono', monospace;
 }
 
-/* ---- Also keep legacy class names for any elements that use them ---- */
-.host-node-card {
-    padding: 40px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.spec-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-bottom: 32px;
-}
-
-.spec-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-}
-
-.spec-icon {
-    color: var(--accent-cyan);
-    margin-top: 4px;
-    flex-shrink: 0;
-}
-
-.spec-icon i {
-    width: 18px;
-    height: 18px;
-}
-
-.spec-details {
-    display: flex;
-    flex-direction: column;
-}
-
-.spec-label {
-    font-size: 12px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-}
-
-.spec-value {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-/* ---- Containerized Fleet Panel (Right Column - new class names) ---- */
+/* ---- Containerized Fleet Panel (Right Column) ---- */
 .homelab-fleet-panel {
     display: flex;
     flex-direction: column;
@@ -1720,7 +1668,6 @@ html.light-theme .theme-toggle:hover {
     height: 100%;
 }
 
-/* fleet-title when it's an h3 directly (not inside .fleet-header) */
 h3.fleet-title {
     font-size: 13px;
     font-weight: 700;
@@ -1729,6 +1676,13 @@ h3.fleet-title {
     text-transform: uppercase;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--border-glass);
+}
+
+.fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    flex-grow: 1;
 }
 
 /* Container service cards */
@@ -1759,17 +1713,46 @@ h3.fleet-title {
     background: rgba(39, 201, 63, 0.03);
 }
 
+/* Featured full-width Stark Server card */
+.container-card--featured {
+    grid-column: 1 / -1;
+    border-color: rgba(0, 242, 254, 0.35);
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.05) 0%, rgba(15, 23, 42, 0.4) 100%);
+    gap: 12px;
+}
+
+.container-card--featured::before {
+    background: linear-gradient(180deg, var(--accent-cyan), rgba(0, 242, 254, 0));
+    opacity: 1;
+}
+
+.container-card--featured:hover {
+    border-color: rgba(0, 242, 254, 0.55);
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.08) 0%, rgba(15, 23, 42, 0.5) 100%);
+}
+
+html.light-theme .container-card--featured {
+    border-color: rgba(2, 132, 199, 0.35);
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.07) 0%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+html.light-theme .container-card--featured:hover {
+    border-color: rgba(2, 132, 199, 0.55);
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.1) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
 .container-card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
 }
 
 .status-indicator {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
 }
 
 .status-text {
@@ -1780,6 +1763,10 @@ h3.fleet-title {
     text-transform: uppercase;
 }
 
+.status-text--cyan {
+    color: var(--accent-cyan);
+}
+
 .active-ring {
     background: #27c93f;
     border-color: #27c93f;
@@ -1788,6 +1775,16 @@ h3.fleet-title {
 
 .active-ring::after {
     border-color: #27c93f;
+}
+
+.online-ring {
+    background: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 8px rgba(var(--accent-cyan-rgb), 0.8);
+}
+
+.online-ring::after {
+    border-color: var(--accent-cyan);
 }
 
 .container-card-title {
@@ -1802,104 +1799,69 @@ h3.fleet-title {
     line-height: 1.55;
 }
 
-/* ---- Legacy fleet-panel / fleet-card support ---- */
-.fleet-panel {
-    padding: 40px;
-    height: 100%;
+/* Multi-agent roster & tech tags inside Stark Server card */
+.agent-roster {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
 }
 
-.fleet-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    border-bottom: 1px solid var(--border-glass);
-    padding-bottom: 20px;
-    margin-bottom: 28px;
-}
-
-.fleet-icon {
-    width: 48px;
-    height: 48px;
-    background: rgba(79, 172, 254, 0.1);
-    border: 1px solid rgba(79, 172, 254, 0.2);
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent-blue);
-}
-
-.fleet-icon i {
-    width: 24px;
-    height: 24px;
-}
-
-.fleet-title h3 {
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.fleet-title p {
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
-.fleet-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    flex-grow: 1;
-}
-
-/* Glassmorphic Sub-cards */
-.fleet-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: var(--radius-sm);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    transition: var(--transition-normal);
-}
-
-.fleet-card:hover {
+.agent-chip {
+    font-size: 11px;
+    color: var(--text-secondary);
     background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(0, 242, 254, 0.2);
-    transform: translateY(-2px);
+    border: 1px solid var(--border-glass);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
 }
 
-.fleet-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 12px;
+html.light-theme .agent-chip {
+    background: rgba(15, 23, 42, 0.04);
 }
 
-.fleet-card-icon {
+.agent-chip strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.agent-chip--highlight {
+    border-color: rgba(var(--accent-cyan-rgb), 0.35);
+    background: rgba(var(--accent-cyan-rgb), 0.08);
     color: var(--accent-cyan);
 }
 
-.fleet-card-icon i {
-    width: 24px;
-    height: 24px;
+.agent-chip--highlight strong {
+    color: var(--accent-cyan);
 }
 
-.fleet-card-name {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 4px;
+.homelab-tech-tags {
+    margin-bottom: 0;
+    margin-top: 2px;
 }
 
-.fleet-card-desc {
+/* Subtle maintainer attribution footer */
+.homelab-maintainer-note {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.homelab-maintainer-note i {
+    width: 15px;
+    height: 15px;
+    color: var(--accent-cyan);
+}
+
+.homelab-maintainer-note strong {
     color: var(--text-secondary);
-    line-height: 1.4;
+    font-style: normal;
 }
 
 /* Active Glowing Green Status Rings */
@@ -1936,10 +1898,6 @@ h3.fleet-title {
         transform: scale(1.6);
         opacity: 0;
     }
-}
-
-.download-action {
-    margin-top: auto;
 }
 
 /* Homelab Design Principles Info Grid */
@@ -2005,10 +1963,18 @@ h3.fleet-title {
     .homelab-info-grid {
         grid-template-columns: 1fr;
     }
-    .homelab-host-card,
-    .host-node-card,
-    .fleet-panel {
+    .homelab-host-card {
         padding: 24px;
+    }
+    .host-spec-list li {
+        flex-direction: column;
+        gap: 4px;
+    }
+    .spec-name {
+        min-width: 0;
+    }
+    .container-card-header {
+        flex-wrap: wrap;
     }
 }
 

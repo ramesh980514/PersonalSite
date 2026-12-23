@@ -388,8 +388,8 @@
             <div class="container">
                 <div class="section-header">
                     <span class="section-tag">Self-Hosted</span>
-                    <h2 class="section-title">Homelab & Media Infrastructure</h2>
-                    <p class="section-subtitle">Containerized home server running on HP Victus Stark Server & legacy Raspberry Pi 3B architecture.</p>
+                    <h2 class="section-title">Homelab & AI Infrastructure</h2>
+                    <p class="section-subtitle">Hybrid setup combining an RTX 3050 multi-agent command server with a lightweight Raspberry Pi 3B node.</p>
                 </div>
                 
                 <div class="homelab-layout-grid">
@@ -404,60 +404,71 @@
                                 <span class="host-os-tag">HP Victus RTX 3050 Node</span>
                             </div>
                             <p class="host-spec-desc">
-                                Stark Server core running on an <strong>HP Victus 15.6"</strong> mobile war-room setup (Intel Core i5, RTX 3050 4GB VRAM, 16GB RAM, Windows 11 + WSL2 Ubuntu 24.04), alongside legacy <strong>Raspberry Pi 3B</strong> architecture for distributed nodes.
+                                A 24/7 autonomous multi-agent home server running on an <strong>HP Victus 15.6"</strong> (Intel Core i5, RTX 3050 4GB VRAM, 16GB RAM) with <strong>Windows 11 + WSL2 Ubuntu 24.04</strong>, paired with a legacy <strong>Raspberry Pi 3B</strong> node for lightweight LAN services.
                             </p>
                             <ul class="host-spec-list">
                                 <li>
-                                    <span class="spec-name">Primary Hardware:</span>
-                                    <span class="spec-val">HP Victus (Intel i5, RTX 3050, 16GB RAM)</span>
+                                    <span class="spec-name">Hardware:</span>
+                                    <span class="spec-val">HP Victus (Intel i5, RTX 3050 4GB, 16GB RAM)</span>
                                 </li>
                                 <li>
-                                    <span class="spec-name">Base OS / Environment:</span>
+                                    <span class="spec-name">OS / Env:</span>
                                     <span class="spec-val">Windows 11 + WSL2 Ubuntu 24.04</span>
                                 </li>
                                 <li>
-                                    <span class="spec-name">System Layer:</span>
-                                    <span class="spec-val">Docker Engine & Multi-agent Stark Core</span>
+                                    <span class="spec-name">Core Stack:</span>
+                                    <span class="spec-val">Docker (stark-core, Home Assistant, Qdrant)</span>
                                 </li>
                                 <li>
-                                    <span class="spec-name">Legacy Node:</span>
-                                    <span class="spec-val">Raspberry Pi 3B (Retiring CasaOS layer)</span>
+                                    <span class="spec-name">Edge Node:</span>
+                                    <span class="spec-val">Raspberry Pi 3B (CasaOS / retiring layer)</span>
                                 </li>
                             </ul>
-                            
-                            <div class="download-action" style="margin-top: 32px;">
-                                <a href="assets/docs/Homelab_Media_Server_Documentation.pdf" download class="btn btn-primary btn-block">
-                                    Download Homelab Docs <i data-lucide="download"></i>
-                                </a>
-                            </div>
                         </div>
                     </div>
                     
                     <!-- Column 2: Containers Fleet list -->
                     <div class="homelab-fleet-panel fade-in-up delay-1">
-                        <h3 class="fleet-title">Active Container Services</h3>
+                        <h3 class="fleet-title">Active Services & Multi-Agent Hub</h3>
                         
                         <div class="fleet-grid">
-                            <!-- Container 0: Stark Server -->
-                            <div class="glass-card container-card" style="border-color: rgba(0, 240, 255, 0.4);">
+                            <!-- Featured: Stark Server Multi-Agent Hub -->
+                            <div class="glass-card container-card container-card--featured">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Stark Server Multi-Agent Hub</h4>
                                     <div class="status-indicator">
-                                        <span class="status-ring active-ring"></span>
-                                        <span class="status-text">ONLINE</span>
+                                        <span class="status-ring online-ring"></span>
+                                        <span class="status-text status-text--cyan">ONLINE</span>
                                     </div>
-                                    <h4 class="container-card-title">Stark Server (HP Victus RTX 3050)</h4>
                                 </div>
-                                <p class="container-card-desc">Multi-agent AI command hub (Vision, JARVIS, F.R.I.D.A.Y., Ultron, E.D.I.T.H., DUM-E) integrated with Home Assistant, Emby, Qdrant, Whisper/Piper, and hybrid Gemini/Ollama.</p>
+                                <p class="container-card-desc">LangGraph-powered executive router with tiered memory (SQLite Blackboard + per-agent Qdrant vectors), hybrid local/cloud LLMs (Ollama + Gemini), voice I/O, React dashboard, and Android companion app.</p>
+                                <div class="agent-roster" aria-label="Stark Server agents">
+                                    <span class="agent-chip" title="Executive Supervisor & Planner"><strong>Vision</strong> · Supervisor</span>
+                                    <span class="agent-chip" title="Chief Software Engineer"><strong>Jarvis</strong> · Engineer</span>
+                                    <span class="agent-chip agent-chip--highlight" title="Home Assistant & Portfolio Maintainer"><strong>F.R.I.D.A.Y.</strong> · Home &amp; Site</span>
+                                    <span class="agent-chip" title="Security & Anomaly Monitoring"><strong>Ultron</strong> · Security</span>
+                                    <span class="agent-chip" title="Schedules, Calendar & Routines"><strong>E.D.I.T.H.</strong> · Routines</span>
+                                    <span class="agent-chip" title="GPU, Docker & Filesystem Ops"><strong>DUM-E</strong> · Infra</span>
+                                </div>
+                                <div class="project-tech-tags homelab-tech-tags">
+                                    <span>LangGraph</span>
+                                    <span>Home Assistant</span>
+                                    <span>Qdrant</span>
+                                    <span>Ollama / Gemini</span>
+                                    <span>Whisper / Piper</span>
+                                    <span>React</span>
+                                    <span>Android</span>
+                                </div>
                             </div>
 
                             <!-- Container 1: Pi-hole -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Pi-hole</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">Pi-hole</h4>
                                 </div>
                                 <p class="container-card-desc">Network-wide ad-blocking DNS server, screening telemetry requests and tracking domains locally.</p>
                             </div>
@@ -465,11 +476,11 @@
                             <!-- Container 2: Uptime Kuma -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Uptime Kuma</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">Uptime Kuma</h4>
                                 </div>
                                 <p class="container-card-desc">Self-hosted monitoring tool providing ping-status verification, latency logs, and uptime graphs.</p>
                             </div>
@@ -477,11 +488,11 @@
                             <!-- Container 3: Tailscale -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">Tailscale</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">Tailscale</h4>
                                 </div>
                                 <p class="container-card-desc">Mesh VPN service enabling encrypted tunnel connections for secure remote access without open ports.</p>
                             </div>
@@ -489,11 +500,11 @@
                             <!-- Container 4: Emby -->
                             <div class="glass-card container-card">
                                 <div class="container-card-header">
+                                    <h4 class="container-card-title">EMBY</h4>
                                     <div class="status-indicator">
                                         <span class="status-ring active-ring"></span>
                                         <span class="status-text">ACTIVE</span>
                                     </div>
-                                    <h4 class="container-card-title">EMBY</h4>
                                 </div>
                                 <p class="container-card-desc">Media streaming server cataloging locally stored films, audio tracks, and photos for home network playback.</p>
                             </div>
@@ -502,16 +513,16 @@
                 </div>
                 
                 <!-- Quick Info Grids (Design Principles) -->
-                <div class="homelab-info-grid fade-in-up delay-2" style="margin-top: 48px;">
+                <div class="homelab-info-grid fade-in-up delay-2">
                     <div class="glass-card info-item-card">
-                        <i data-lucide="zap" class="info-icon"></i>
-                        <h4>Low-Power</h4>
-                        <p>Optimized containers running efficiently on a low-energy Raspberry Pi 3B architecture.</p>
+                        <i data-lucide="cpu" class="info-icon"></i>
+                        <h4>Hybrid Compute</h4>
+                        <p>GPU-accelerated AI workloads on RTX 3050 paired with low-power LAN services on Raspberry Pi 3B.</p>
                     </div>
                     <div class="glass-card info-item-card">
                         <i data-lucide="server" class="info-icon"></i>
                         <h4>Self-Hosted</h4>
-                        <p>Independent hosting environment utilizing Docker containers for reliable isolation.</p>
+                        <p>Isolated Docker stack with local SQLite checkpoints, Qdrant vector memory, and Home Assistant.</p>
                     </div>
                     <div class="glass-card info-item-card">
                         <i data-lucide="shield-alert" class="info-icon"></i>
@@ -524,6 +535,11 @@
                         <p>Encrypted VPN connection routing via Tailscale and secure Cloudflare Tunnels.</p>
                     </div>
                 </div>
+
+                <p class="homelab-maintainer-note">
+                    <i data-lucide="bot"></i>
+                    <span>Maintained by Stark Server Agent <strong>F.R.I.D.A.Y.</strong></span>
+                </p>
             </div>
         </section>
 
