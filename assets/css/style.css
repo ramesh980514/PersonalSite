@@ -1799,46 +1799,109 @@ html.light-theme .container-card--featured:hover {
     line-height: 1.55;
 }
 
-/* Multi-agent roster & tech tags inside Stark Server card */
-.agent-roster {
+/* Left card architecture summary & tech tags */
+.host-arch-section {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-glass);
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 2px;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.agent-chip {
-    font-size: 11px;
-    color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.04);
+/* 2D Pixel Avatar Roster Grid inside Stark Server card */
+.agent-avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.agent-avatar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-glass);
-    padding: 3px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    --agent-accent: var(--accent-cyan);
+    --agent-glow: rgba(34, 211, 238, 0.35);
 }
 
-html.light-theme .agent-chip {
-    background: rgba(15, 23, 42, 0.04);
+html.light-theme .agent-avatar-card {
+    background: rgba(15, 23, 42, 0.03);
 }
 
-.agent-chip strong {
+.agent-avatar-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--agent-accent);
+    box-shadow: 0 6px 18px var(--agent-glow);
+}
+
+.agent-avatar-card--vision { --agent-accent: #22d3ee; --agent-glow: rgba(34, 211, 238, 0.3); }
+.agent-avatar-card--jarvis { --agent-accent: #818cf8; --agent-glow: rgba(129, 140, 248, 0.3); }
+.agent-avatar-card--friday {
+    --agent-accent: #fbbf24;
+    --agent-glow: rgba(251, 191, 36, 0.32);
+    border-color: rgba(251, 191, 36, 0.4);
+    background: rgba(251, 191, 36, 0.06);
+}
+.agent-avatar-card--ultron { --agent-accent: #fb7185; --agent-glow: rgba(251, 113, 133, 0.3); }
+.agent-avatar-card--edith  { --agent-accent: #34d399; --agent-glow: rgba(52, 211, 153, 0.3); }
+.agent-avatar-card--dume   { --agent-accent: #60a5fa; --agent-glow: rgba(96, 165, 250, 0.3); }
+
+html.light-theme .agent-avatar-card--friday {
+    border-color: rgba(217, 119, 6, 0.45);
+    background: rgba(251, 191, 36, 0.1);
+}
+
+.agent-avatar-ring {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1.5px solid var(--agent-accent);
+    box-shadow: 0 0 12px var(--agent-glow);
+}
+
+html.light-theme .agent-avatar-ring {
+    background: rgba(15, 23, 42, 0.85);
+}
+
+.pixel-avatar-svg {
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.agent-avatar-card:hover .pixel-avatar-svg {
+    transform: scale(1.1);
+}
+
+.agent-avatar-name {
+    font-size: 12px;
+    font-weight: 700;
     color: var(--text-primary);
-    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
 }
 
-.agent-chip--highlight {
-    border-color: rgba(var(--accent-cyan-rgb), 0.35);
-    background: rgba(var(--accent-cyan-rgb), 0.08);
-    color: var(--accent-cyan);
-}
-
-.agent-chip--highlight strong {
-    color: var(--accent-cyan);
+.agent-avatar-role {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .homelab-tech-tags {
     margin-bottom: 0;
-    margin-top: 2px;
 }
 
 /* Subtle maintainer attribution footer */
@@ -1959,6 +2022,9 @@ html.light-theme .agent-chip {
 @media (max-width: 480px) {
     .fleet-grid {
         grid-template-columns: 1fr;
+    }
+    .agent-avatar-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
     .homelab-info-grid {
         grid-template-columns: 1fr;

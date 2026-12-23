@@ -424,6 +424,21 @@
                                     <span class="spec-val">Raspberry Pi 3B (CasaOS / retiring layer)</span>
                                 </li>
                             </ul>
+
+                            <div class="host-arch-section">
+                                <p class="host-spec-desc">
+                                    LangGraph-powered executive router with tiered memory (SQLite Blackboard + per-agent Qdrant vectors), hybrid local/cloud LLMs (Ollama + Gemini), voice I/O, React dashboard, and Android companion app.
+                                </p>
+                                <div class="project-tech-tags homelab-tech-tags">
+                                    <span>LangGraph</span>
+                                    <span>Home Assistant</span>
+                                    <span>Qdrant</span>
+                                    <span>Ollama / Gemini</span>
+                                    <span>Whisper / Piper</span>
+                                    <span>React</span>
+                                    <span>Android</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     
@@ -441,23 +456,112 @@
                                         <span class="status-text status-text--cyan">ONLINE</span>
                                     </div>
                                 </div>
-                                <p class="container-card-desc">LangGraph-powered executive router with tiered memory (SQLite Blackboard + per-agent Qdrant vectors), hybrid local/cloud LLMs (Ollama + Gemini), voice I/O, React dashboard, and Android companion app.</p>
-                                <div class="agent-roster" aria-label="Stark Server agents">
-                                    <span class="agent-chip" title="Executive Supervisor & Planner"><strong>Vision</strong> · Supervisor</span>
-                                    <span class="agent-chip" title="Chief Software Engineer"><strong>Jarvis</strong> · Engineer</span>
-                                    <span class="agent-chip agent-chip--highlight" title="Home Assistant & Portfolio Maintainer"><strong>F.R.I.D.A.Y.</strong> · Home &amp; Site</span>
-                                    <span class="agent-chip" title="Security & Anomaly Monitoring"><strong>Ultron</strong> · Security</span>
-                                    <span class="agent-chip" title="Schedules, Calendar & Routines"><strong>E.D.I.T.H.</strong> · Routines</span>
-                                    <span class="agent-chip" title="GPU, Docker & Filesystem Ops"><strong>DUM-E</strong> · Infra</span>
-                                </div>
-                                <div class="project-tech-tags homelab-tech-tags">
-                                    <span>LangGraph</span>
-                                    <span>Home Assistant</span>
-                                    <span>Qdrant</span>
-                                    <span>Ollama / Gemini</span>
-                                    <span>Whisper / Piper</span>
-                                    <span>React</span>
-                                    <span>Android</span>
+                                <div class="agent-avatar-grid" aria-label="Stark Server multi-agent team">
+                                    <!-- Vision -->
+                                    <div class="agent-avatar-card agent-avatar-card--vision" title="Vision — Executive Supervisor & Task Planner">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#991b1b"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#b91c1c"/>
+                                                <rect x="3" y="6" width="1" height="4" fill="#22d3ee"/>
+                                                <rect x="12" y="6" width="1" height="4" fill="#22d3ee"/>
+                                                <rect x="7" y="3" width="2" height="2" fill="#facc15"/>
+                                                <rect x="5" y="7" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="9" y="7" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="6" y="11" width="4" height="1" fill="#7f1d1d"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">Vision</span>
+                                        <span class="agent-avatar-role">Supervisor</span>
+                                    </div>
+
+                                    <!-- Jarvis -->
+                                    <div class="agent-avatar-card agent-avatar-card--jarvis" title="Jarvis — Chief Software Engineer">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#4338ca"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#6366f1"/>
+                                                <rect x="5" y="3" width="6" height="8" fill="#facc15"/>
+                                                <rect x="6" y="2" width="4" height="2" fill="#eab308"/>
+                                                <rect x="5" y="6" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="9" y="6" width="2" height="2" fill="#22d3ee"/>
+                                                <rect x="6" y="10" width="4" height="2" fill="#ca8a04"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">Jarvis</span>
+                                        <span class="agent-avatar-role">Engineer</span>
+                                    </div>
+
+                                    <!-- F.R.I.D.A.Y. -->
+                                    <div class="agent-avatar-card agent-avatar-card--friday" title="F.R.I.D.A.Y. — Home Assistant & Portfolio Maintainer">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#b45309"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#d97706"/>
+                                                <rect x="5" y="2" width="6" height="2" fill="#f59e0b"/>
+                                                <rect x="5" y="6" width="2" height="2" fill="#fef3c7"/>
+                                                <rect x="9" y="6" width="2" height="2" fill="#fef3c7"/>
+                                                <rect x="6" y="10" width="4" height="1" fill="#fef3c7"/>
+                                                <rect x="7" y="11" width="2" height="1" fill="#fde68a"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">F.R.I.D.A.Y.</span>
+                                        <span class="agent-avatar-role">Home &amp; Site</span>
+                                    </div>
+
+                                    <!-- Ultron -->
+                                    <div class="agent-avatar-card agent-avatar-card--ultron" title="Ultron — Security Head & Threat Monitoring">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="3" y="2" width="10" height="12" fill="#475569"/>
+                                                <rect x="4" y="3" width="8" height="10" fill="#64748b"/>
+                                                <rect x="6" y="2" width="4" height="2" fill="#94a3b8"/>
+                                                <rect x="4" y="6" width="3" height="2" fill="#f43f5e"/>
+                                                <rect x="9" y="6" width="3" height="2" fill="#f43f5e"/>
+                                                <rect x="5" y="10" width="6" height="2" fill="#1e293b"/>
+                                                <rect x="6" y="10" width="1" height="2" fill="#9f1239"/>
+                                                <rect x="9" y="10" width="1" height="2" fill="#9f1239"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">Ultron</span>
+                                        <span class="agent-avatar-role">Security</span>
+                                    </div>
+
+                                    <!-- E.D.I.T.H. -->
+                                    <div class="agent-avatar-card agent-avatar-card--edith" title="E.D.I.T.H. — Schedules, Calendar & Routines">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="4" y="2" width="8" height="12" fill="#065f46"/>
+                                                <rect x="3" y="4" width="10" height="8" fill="#047857"/>
+                                                <rect x="3" y="6" width="4" height="3" fill="#10b981"/>
+                                                <rect x="9" y="6" width="4" height="3" fill="#10b981"/>
+                                                <rect x="7" y="7" width="2" height="1" fill="#a7f3d0"/>
+                                                <rect x="4" y="6" width="1" height="1" fill="#ecfdf5"/>
+                                                <rect x="10" y="6" width="1" height="1" fill="#ecfdf5"/>
+                                                <rect x="6" y="11" width="4" height="1" fill="#a7f3d0"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">E.D.I.T.H.</span>
+                                        <span class="agent-avatar-role">Routines</span>
+                                    </div>
+
+                                    <!-- DUM-E -->
+                                    <div class="agent-avatar-card agent-avatar-card--dume" title="DUM-E — GPU, Docker & Filesystem Ops">
+                                        <div class="agent-avatar-ring">
+                                            <svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-avatar-svg" aria-hidden="true">
+                                                <rect x="7" y="1" width="2" height="2" fill="#60a5fa"/>
+                                                <rect x="3" y="3" width="10" height="10" fill="#1d4ed8"/>
+                                                <rect x="4" y="4" width="8" height="8" fill="#2563eb"/>
+                                                <rect x="5" y="6" width="2" height="3" fill="#eff6ff"/>
+                                                <rect x="9" y="6" width="2" height="3" fill="#eff6ff"/>
+                                                <rect x="5" y="7" width="1" height="1" fill="#1e3a8a"/>
+                                                <rect x="9" y="7" width="1" height="1" fill="#1e3a8a"/>
+                                                <rect x="6" y="10" width="4" height="1" fill="#93c5fd"/>
+                                            </svg>
+                                        </div>
+                                        <span class="agent-avatar-name">DUM-E</span>
+                                        <span class="agent-avatar-role">Infra</span>
+                                    </div>
                                 </div>
                             </div>
 
