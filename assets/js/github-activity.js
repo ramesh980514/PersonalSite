@@ -1,75 +1,16 @@
 // GitHub Public Activity & Profile Stats Feed (XSS-safe, cached, rate-limit resilient)
 (function () {
-    const GITHUB_USERNAME = "ramesh980514";
-    const CACHE_KEY = `gh_activity_${GITHUB_USERNAME}_v3`;
+    const GITHUB_PROFILE_URL = "https://github.com/ramesh980514";
+    const GITHUB_API_PROFILE_URL = "https://api.github.com/users/ramesh980514";
+    const GITHUB_API_EVENTS_URL = "https://api.github.com/users/ramesh980514/events/public?per_page=20";
+    const CACHE_KEY = "gh_activity_ramesh980514_v3";
     const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
-
-    const EVENT_META = {
-        PushEvent: { icon: "git-commit-horizontal", label: "Pushed commits" },
-        PullRequestEvent: { icon: "git-pull-request", label: "Pull request" },
-        IssuesEvent: { icon: "circle-dot", label: "Issue" },
-        IssueCommentEvent: { icon: "message-square", label: "Commented on issue" },
-        CreateEvent: { icon: "git-branch", label: "Created" },
-        DeleteEvent: { icon: "trash-2", label: "Deleted" },
-        ForkEvent: { icon: "git-fork", label: "Forked" },
-        WatchEvent: { icon: "star", label: "Starred" },
-        ReleaseEvent: { icon: "tag", label: "Released" },
-        PublicEvent: { icon: "globe", label: "Made public" }
-    };
-
-    function formatRelativeTime(isoDate) {
-        const timestamp = Date.parse(isoDate);
-        if (Number.isNaN(timestamp)) return "";
-        const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
-        if (diffSec < 60) return "just now";
-        const diffMin = Math.floor(diffSec / 60);
-        if (diffMin < 60) return `${diffMin}m ago`;
-        const diffHr = Math.floor(diffMin / 60);
-        if (diffHr < 24) return `${diffHr}h ago`;
-        const diffDay = Math.floor(diffHr / 24);
-        if (diffDay < 30) return `${diffDay}d ago`;
-        const diffMo = Math.floor(diffDay / 30);
-        return `${diffMo}mo ago`;
-    }
-
-    function describeEvent(event) {
-        const type = typeof event?.type === "string" ? event.type : "ActivityEvent";
-        const meta = EVENT_META[type] || {
-            icon: "activity",
-            label: type.replace(/Event$/, "").replace(/([a-z])([A-Z])/g, "$1 $2")
-        };
-        const payload = event?.payload || {};
-
-        let detail = meta.label;
-        if (type === "PushEvent") {
-            const count = Array.isArray(payload.commits) ? payload.commits.length : (payload.size || 1);
-            detail = count === 1 ? "Pushed 1 commit" : `Pushed ${count} commits`;
-        } else if (type === "PullRequestEvent" && typeof payload.action === "string") {
-            const prAction = payload.action === "closed" && payload.pull_request?.merged
-                ? "Merged PR"
-                : `${payload.action.charAt(0).toUpperCase()}${payload.action.slice(1)} PR`;
-            detail = payload.number ? `${prAction} #${payload.number}` : prAction;
-        } else if (type === "IssuesEvent" && typeof payload.action === "string") {
-            const issueAction = `${payload.action.charAt(0).toUpperCase()}${payload.action.slice(1)} issue`;
-            detail = payload.issue?.number ? `${issueAction} #${payload.issue.number}` : issueAction;
-        } else if (type === "CreateEvent" && typeof payload.ref_type === "string") {
-            detail = payload.ref ? `Created ${payload.ref_type} ${payload.ref}` : `Created ${payload.ref_type}`;
-        } else if (type === "DeleteEvent" && typeof payload.ref_type === "string") {
-            detail = payload.ref ? `Deleted ${payload.ref_type} ${payload.ref}` : `Deleted ${payload.ref_type}`;
-        }
-
-        return { icon: meta.icon, detail };
-    }
 
     function createEl(tag, className, text) {
         const el = document.createElement(tag);
         if (className) el.className = className;
         if (typeof text === "string") el.textContent = text;
         return el;
-    }
-
-    function isSafeRepoName(name) {
-        return typeof name === "string" && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(name);
     }
 
     function buildStatCard(iconName, value, label) {
@@ -101,7 +42,7 @@
         card.appendChild(createEl("p", "github-fallback-text", message));
 
         const link = createEl("a", "btn btn-secondary github-profile-btn", "View GitHub Profile");
-        link.href = `https://github.com/${GITHUB_USERNAME}`;
+        link.href = GITHUB_PROFILE_URL;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         card.appendChild(link);
@@ -168,10 +109,10 @@
 
         try {
             const [profileRes, eventsRes] = await Promise.all([
-                fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, {
+                fetch(GITHUB_API_PROFILE_URL, {
                     headers: { Accept: "application/vnd.github+json" }
                 }),
-                fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=20`, {
+                fetch(GITHUB_API_EVENTS_URL, {
                     headers: { Accept: "application/vnd.github+json" }
                 })
             ]);
