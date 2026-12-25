@@ -1222,6 +1222,42 @@ html.light-theme .theme-toggle:hover {
     color: var(--text-muted);
 }
 
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-maintainer-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer-maintainer-note i {
+    width: 14px;
+    height: 14px;
+    color: var(--accent-cyan);
+    flex-shrink: 0;
+}
+
+.footer-maintainer-note strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.footer-maintainer-note:hover {
+    color: var(--accent-cyan);
+}
+
+.footer-maintainer-note:hover strong {
+    color: var(--accent-cyan);
+}
+
 .footer-links {
     display: flex;
     align-items: center;
@@ -1563,6 +1599,10 @@ html.light-theme .theme-toggle:hover {
         flex-direction: column;
         gap: 20px;
         text-align: center;
+    }
+
+    .footer-brand {
+        align-items: center;
     }
 }
 
@@ -1996,29 +2036,6 @@ html.light-theme .agent-avatar-ring {
 
 .homelab-tech-tags {
     margin-bottom: 0;
-}
-
-/* Subtle maintainer attribution footer */
-.homelab-maintainer-note {
-    margin-top: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--text-muted);
-    font-style: italic;
-}
-
-.homelab-maintainer-note i {
-    width: 15px;
-    height: 15px;
-    color: var(--accent-cyan);
-}
-
-.homelab-maintainer-note strong {
-    color: var(--text-secondary);
-    font-style: normal;
 }
 
 /* Active Glowing Green Status Rings */
