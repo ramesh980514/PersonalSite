@@ -12,8 +12,8 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ramesh Senthil | Software Development Engineer">
-    <meta property="og:description" content="Personal portfolio of Ramesh Senthil. 5+ years of experience in high-performance desktop apps, REST APIs, and Cloud/AI systems.">
-    <meta property="og:image" content="screenshot.png">
+    <meta property="og:description" content="Personal portfolio of Ramesh Senthil. 5.4+ years of experience in high-performance desktop apps, REST APIs, and Cloud/AI systems.">
+    <link rel="manifest" href="site.webmanifest">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,12 +55,13 @@
       "jobTitle": "Software Development Engineer",
       "url": "https://ramesh980514.github.io/PersonalSite/",
       "sameAs": [
-        "https://github.com/ramesh980514"
+        "https://github.com/ramesh980514",
+        "https://linkedin.com/in/ramesh-senthil"
       ],
       "knowsAbout": [".NET", "AI Development", "Software Engineering"],
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Mysuru",
+        "addressLocality": "Bangalore",
         "addressRegion": "Karnataka",
         "addressCountry": "IN"
       }
@@ -78,9 +79,8 @@
         <div class="glow-bg glow-2"></div>
     </div>
 
-    <!-- GitHub Activity Feed Component -->
-    <section id="github-activity-feed"></section>
-    <script src="assets/js/github-activity.js"></script>
+    <!-- Skip link for keyboard navigation -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Header / Navigation Bar -->
     <header class="navbar" id="navbar">
@@ -89,7 +89,7 @@
                 <span class="logo-accent">R</span>amesh Senthil
             </a>
             
-            <nav class="nav-menu" id="navMenu">
+            <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
                 <a href="#home" class="nav-link active" id="navLinkHome">Home</a>
                 <a href="#experience" class="nav-link" id="navLinkExperience">Experience</a>
                 <a href="#skills" class="nav-link" id="navLinkSkills">Skills</a>
@@ -98,7 +98,7 @@
                 <a href="#certifications" class="nav-link" id="navLinkCertifications">Certifications</a>
                 <a href="#contact" class="nav-link" id="navLinkContact">Contact</a>
                 <a href="assets/docs/RameshResumeV9.pdf" download="Ramesh_Senthil_Resume.pdf" class="btn btn-secondary btn-nav-download" id="navDownloadBtn">
-                    <i data-lucide="download"></i> Resume
+                    <i data-lucide="download" aria-hidden="true"></i> Resume
                 </a>
             </nav>
             <div class="nav-right">
@@ -113,8 +113,8 @@
         </div>
     </header>
 
-    <!-- Main Content Container with Semantic Landmarks -->
-    <main id="main-content" role="main">
+    <!-- Main Content Container -->
+    <main id="main-content">
         
         <!-- Hero Section -->
         <section id="home" class="hero-section section-padding">
@@ -129,10 +129,10 @@
                     </p>
                     <div class="hero-actions">
                         <a href="#contact" class="btn btn-primary" id="heroContactBtn">
-                            Get In Touch <i data-lucide="arrow-right"></i>
+                            Get In Touch <i data-lucide="arrow-right" aria-hidden="true"></i>
                         </a>
                         <a href="assets/docs/RameshResumeV9.pdf" download="Ramesh_Senthil_Resume.pdf" class="btn btn-secondary" id="heroDownloadBtn">
-                            Download Resume <i data-lucide="download"></i>
+                            Download Resume <i data-lucide="download" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -153,7 +153,8 @@
 <span class="json-key">"github"</span>: <span class="json-val">"<a href="https://github.com/ramesh980514" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">github.com/ramesh980514</a>"</span>,
 <span class="json-key">"cloudCertifications"</span>: [
     <span class="json-val">"AWS Cloud Practitioner"</span>,
-    <span class="json-val">"Azure Fundamentals"</span>
+    <span class="json-val">"Azure Fundamentals"</span>,
+    <span class="json-val">"Azure AI Fundamentals"</span>
 ],
 <span class="json-key">"specialties"</span>: [
     <span class="json-val">".NET Core"</span>, <span class="json-val">"WPF"</span>, <span class="json-val">"GenAI APIs"</span>,
@@ -167,22 +168,22 @@
             <!-- Quick Stats Bar -->
             <div class="container stats-bar fade-in-up delay-1">
                 <div class="stat-item">
-                    <h3 class="stat-number">5.4+</h3>
+                    <p class="stat-number">5.4+</p>
                     <p class="stat-label">Years Experience</p>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                    <h3 class="stat-number">35%+</h3>
+                    <p class="stat-number">35%+</p>
                     <p class="stat-label">Rendering Speedup</p>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                    <h3 class="stat-number">50%+</h3>
+                    <p class="stat-number">50%+</p>
                     <p class="stat-label">API Throughput Boost</p>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                    <h3 class="stat-number">3</h3>
+                    <p class="stat-number">3</p>
                     <p class="stat-label">Cloud/AI Badges</p>
                 </div>
             </div>
@@ -225,7 +226,7 @@
                             <ul class="timeline-bullets">
                                 <li>Delivered high-performance WPF desktop apps (C#, XAML, .NET), improving UI responsiveness by <strong>40%</strong>.</li>
                                 <li>Optimized 35+ REST APIs (ASP.NET MVC, LINQ, multithreading), cutting response times by <strong>70%</strong>.</li>
-                                <li>Refactored microservices with `HttpClient`, increasing POST/GET throughput by <strong>50%</strong>.</li>
+                                <li>Refactored microservices with <code>HttpClient</code>, increasing POST/GET throughput by <strong>50%</strong>.</li>
                                 <li>Enabled advanced <strong>Generative AI</strong> features by integrating Azure Cognitive and AWS Claude AI APIs.</li>
                                 <li>Automated deployments with CI/CD pipelines using <strong>Azure DevOps & Git</strong>, reducing release cycles by <strong>60%</strong>.</li>
                             </ul>
@@ -274,7 +275,7 @@
                 <div class="section-header">
                     <span class="section-tag">Core Capabilities</span>
                     <h2 class="section-title">Technical Expertise</h2>
-                    <p class="section-subtitle">Categorized skills acquired through 5+ years of enterprise engineering.</p>
+                    <p class="section-subtitle">Categorized skills acquired through 5.4+ years of enterprise engineering.</p>
                 </div>
                 
                 <div class="skills-grid">
@@ -362,17 +363,12 @@
                     <p class="section-subtitle">Real-world applications delivering enterprise-grade business value.</p>
                 </div>
                 
-                <div class="project-filters">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="dotnet">.NET</button>
-                    <button class="filter-btn" data-filter="ai">AI</button>
-                </div>
-                <div class="projects-grid" id="projectsGrid">
+                <div class="projects-grid">
                     <!-- Project 1 -->
-                    <div class="glass-card project-card fade-in-up" onclick="openProjectModal('workspace')">
+                    <div class="glass-card project-card fade-in-up" role="button" tabindex="0" onclick="openProjectModal('workspace')" data-project-id="workspace">
                         <div class="project-image-placeholder">
                             <div class="img-gradient-overlay"></div>
-                            <i data-lucide="activity" class="project-category-icon"></i>
+                            <i data-lucide="activity" class="project-category-icon" aria-hidden="true"></i>
                             <span class="project-tag-badge">Clinical Imaging</span>
                         </div>
                         <div class="project-info">
@@ -384,15 +380,15 @@
                                 <span>.NET</span>
                                 <span>AI Integration</span>
                             </div>
-                            <span class="read-more-link">View Project Details <i data-lucide="chevron-right"></i></span>
+                            <span class="read-more-link">View Project Details <i data-lucide="chevron-right" aria-hidden="true"></i></span>
                         </div>
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="glass-card project-card fade-in-up delay-1" onclick="openProjectModal('aidt')">
+                    <div class="glass-card project-card fade-in-up delay-1" role="button" tabindex="0" onclick="openProjectModal('aidt')" data-project-id="aidt">
                         <div class="project-image-placeholder">
                             <div class="img-gradient-overlay"></div>
-                            <i data-lucide="cpu" class="project-category-icon"></i>
+                            <i data-lucide="cpu" class="project-category-icon" aria-hidden="true"></i>
                             <span class="project-tag-badge">Process Automation</span>
                         </div>
                         <div class="project-info">
@@ -404,7 +400,7 @@
                                 <span>.NET Core</span>
                                 <span>Process Mining</span>
                             </div>
-                            <span class="read-more-link">View Project Details <i data-lucide="chevron-right"></i></span>
+                            <span class="read-more-link">View Project Details <i data-lucide="chevron-right" aria-hidden="true"></i></span>
                         </div>
                     </div>
                 </div>
@@ -675,6 +671,24 @@
             </div>
         </section>
 
+        <!-- GitHub Activity & Contributions Section -->
+        <section id="github-activity" class="github-section section-padding" aria-labelledby="githubActivityHeading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Open Source</span>
+                    <h2 class="section-title" id="githubActivityHeading">GitHub Activity &amp; Contributions</h2>
+                    <p class="section-subtitle">Live public profile stats and recent engineering activity from <a href="https://github.com/ramesh980514" target="_blank" rel="noopener noreferrer" class="github-profile-link">@ramesh980514</a>.</p>
+                </div>
+
+                <div id="github-activity-feed" class="github-dashboard fade-in-up" aria-live="polite">
+                    <div class="glass-card github-loading-card">
+                        <i data-lucide="github" aria-hidden="true"></i>
+                        <span>Loading latest GitHub activity&hellip;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Certifications Section -->
         <section id="certifications" class="certifications-section section-padding">
             <div class="container">
@@ -742,10 +756,10 @@
                         <!-- Card 1 -->
                         <div class="glass-card contact-info-card">
                             <div class="info-icon-wrapper">
-                                <i data-lucide="mail"></i>
+                                <i data-lucide="mail" aria-hidden="true"></i>
                             </div>
                             <div>
-                                <h4>Email</h4>
+                                <h3>Email</h3>
                                 <a href="mailto:ramesh980514@gmail.com" class="info-link">ramesh980514@gmail.com</a>
                             </div>
                         </div>
@@ -753,10 +767,10 @@
                         <!-- Card 2 -->
                         <div class="glass-card contact-info-card">
                             <div class="info-icon-wrapper">
-                                <i data-lucide="linkedin"></i>
+                                <i data-lucide="linkedin" aria-hidden="true"></i>
                             </div>
                             <div>
-                                <h4>LinkedIn</h4>
+                                <h3>LinkedIn</h3>
                                 <a href="https://linkedin.com/in/ramesh-senthil" target="_blank" rel="noopener noreferrer" class="info-link">ramesh-senthil</a>
                             </div>
                         </div>
@@ -764,10 +778,10 @@
                         <!-- Card 3 -->
                         <div class="glass-card contact-info-card">
                             <div class="info-icon-wrapper">
-                                <i data-lucide="phone"></i>
+                                <i data-lucide="map-pin" aria-hidden="true"></i>
                             </div>
                             <div>
-                                <h4>Location</h4>
+                                <h3>Location</h3>
                                 <p class="info-text">Bangalore, India</p>
                             </div>
                         </div>
@@ -775,10 +789,10 @@
                         <!-- Card 4: GitHub -->
                         <div class="glass-card contact-info-card">
                             <div class="info-icon-wrapper">
-                                <i data-lucide="github"></i>
+                                <i data-lucide="github" aria-hidden="true"></i>
                             </div>
                             <div>
-                                <h4>GitHub</h4>
+                                <h3>GitHub</h3>
                                 <a href="https://github.com/ramesh980514" target="_blank" rel="noopener noreferrer" class="info-link">ramesh980514</a>
                             </div>
                         </div>
@@ -815,11 +829,11 @@
                                 Send Message <i data-lucide="send"></i>
                             </button>
                         </form>
-                        <div id="formSuccessMessage" class="form-feedback-message success-message hidden">
-                            <i data-lucide="check-circle"></i> ✅ Message sent! I'll get back to you at ramesh980514@gmail.com soon.
+                        <div id="formSuccessMessage" class="form-feedback-message success-message hidden" role="status" aria-live="polite" tabindex="-1">
+                            <i data-lucide="check-circle" aria-hidden="true"></i> Message sent! I'll get back to you at ramesh980514@gmail.com soon.
                         </div>
-                        <div id="formErrorMessage" class="form-feedback-message error-message hidden">
-                            <i data-lucide="alert-circle"></i> <span id="formErrorText">Something went wrong. Please try again or email me directly at ramesh980514@gmail.com.</span>
+                        <div id="formErrorMessage" class="form-feedback-message error-message hidden" role="alert" aria-live="assertive" tabindex="-1">
+                            <i data-lucide="alert-circle" aria-hidden="true"></i> <span id="formErrorText">Something went wrong. Please try again or email me directly at ramesh980514@gmail.com.</span>
                         </div>
                     </div>
                 </div>
@@ -860,5 +874,6 @@
 
     <!-- Script Referencing -->
     <script defer src="assets/js/app.js"></script>
+    <script defer src="assets/js/github-activity.js"></script>
 </body>
 </html>
