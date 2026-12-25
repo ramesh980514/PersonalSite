@@ -358,7 +358,12 @@
                     <p class="section-subtitle">Real-world applications delivering enterprise-grade business value.</p>
                 </div>
                 
-                <div class="projects-grid">
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="dotnet">.NET</button>
+                    <button class="filter-btn" data-filter="ai">AI</button>
+                </div>
+                <div class="projects-grid" id="projectsGrid">
                     <!-- Project 1 -->
                     <div class="glass-card project-card fade-in-up" onclick="openProjectModal('workspace')">
                         <div class="project-image-placeholder">
