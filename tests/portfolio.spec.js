@@ -23,8 +23,12 @@ test.describe('Portfolio Website Basic Functionalities', () => {
     await expect(page.locator('#skills')).toBeAttached();
     await expect(page.locator('#projects')).toBeAttached();
     await expect(page.locator('#homelab')).toBeAttached();
+    await expect(page.locator('#github-activity')).toBeAttached();
     await expect(page.locator('#certifications')).toBeAttached();
     await expect(page.locator('#contact')).toBeAttached();
+
+    // Ensure removed project filter stays gone
+    await expect(page.locator('.project-filters')).toHaveCount(0);
   });
 
   test('Theme toggle switcher works and persists in localStorage', async ({ page }) => {
@@ -84,9 +88,9 @@ test.describe('Portfolio Website Basic Functionalities', () => {
     await closeBtn.click();
     await expect(modal).toHaveClass(/hidden/);
 
-    // Verify body overflow is reset to auto
-    const bodyOverflow = await page.evaluate(() => window.getComputedStyle(document.body).overflow);
-    expect(bodyOverflow).toBe('auto');
+    // Verify body overflow is restored to empty inline style
+    const inlineOverflow = await page.evaluate(() => document.body.style.overflow);
+    expect(inlineOverflow).toBe('');
 
     // Reopen and close via Escape key
     await workspaceCard.click();

@@ -16,7 +16,7 @@
     
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
-    --text-muted: #627289;
+    --text-muted: #8896ab;
     
     --accent-cyan: #00f2fe;
     --accent-cyan-rgb: 0, 242, 254;
@@ -28,6 +28,7 @@
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Inter', sans-serif;
     
+    --radius-xs: 6px;
     --radius-sm: 8px;
     --radius-md: 16px;
     --radius-lg: 24px;
@@ -51,14 +52,14 @@ html.light-theme {
     
     --text-primary: #0f172a;
     --text-secondary: #475569;
-    --text-muted: #64748b;
+    --text-muted: #526071;
     
-    --accent-cyan: #0284c7;
-    --accent-cyan-rgb: 2, 132, 199;
-    --accent-blue: #2563eb;
-    --accent-blue-rgb: 37, 99, 235;
-    --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-    --accent-gradient-hover: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    --accent-cyan: #0369a1;
+    --accent-cyan-rgb: 3, 105, 161;
+    --accent-blue: #1d4ed8;
+    --accent-blue-rgb: 29, 78, 216;
+    --accent-gradient: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
     
     --shadow-glow: 0 0 25px rgba(37, 99, 235, 0.1);
     --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.05);
@@ -118,6 +119,65 @@ html.light-theme .btn-primary:hover {
 html.light-theme .btn-secondary {
     background: rgba(15, 23, 42, 0.04);
     color: var(--text-primary);
+}
+
+html.light-theme .status-text,
+html.light-theme .success-message {
+    color: #15803d;
+}
+
+html.light-theme .error-message {
+    color: #b91c1c;
+}
+
+html.light-theme .aws-badge {
+    color: #b45309;
+    border-color: rgba(180, 83, 9, 0.35);
+}
+
+html.light-theme .azure-badge {
+    color: #0369a1;
+    border-color: rgba(3, 105, 161, 0.35);
+}
+
+html.light-theme .project-image-placeholder {
+    background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+    color: rgba(3, 105, 161, 0.55);
+}
+
+html.light-theme .img-gradient-overlay {
+    background: linear-gradient(to bottom, transparent 40%, rgba(248, 250, 252, 0.75) 100%);
+}
+
+html.light-theme .project-tag-badge {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--accent-cyan);
+    border-color: rgba(3, 105, 161, 0.25);
+}
+
+/* Skip to content link */
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: 16px;
+    z-index: 1000;
+    padding: 10px 18px;
+    background: var(--accent-gradient);
+    color: #050510;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+
+html.light-theme .skip-link {
+    color: #ffffff;
+}
+
+.skip-link:focus {
+    top: 16px;
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
 }
 
 html.light-theme .btn-secondary:hover {
@@ -247,9 +307,9 @@ a {
 }
 
 .glass-card:hover {
-    border-color: rgba(0, 242, 254, 0.25);
+    border-color: var(--border-glass-active);
     box-shadow: var(--shadow-glow), var(--shadow-card);
-    transform: translateY(-4px);
+    transform: translateY(-6px) scale(1.01);
 }
 
 /* Buttons Styling */
@@ -268,13 +328,15 @@ a {
 }
 
 .btn-primary {
+    position: relative;
+    overflow: hidden;
     background: var(--accent-gradient);
     color: #050510;
 }
 
 .btn-primary:hover {
     background: var(--accent-gradient-hover);
-    box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    box-shadow: 0 0 20px rgba(var(--accent-cyan-rgb), 0.4);
     transform: translateY(-2px);
 }
 
@@ -440,8 +502,8 @@ a {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-glass);
     color: var(--text-primary);
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-sm);
     cursor: pointer;
     display: flex;
@@ -472,6 +534,10 @@ html.light-theme .theme-toggle:hover {
     color: var(--text-primary);
     font-size: 24px;
     cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Hero Section */
@@ -554,6 +620,17 @@ html.light-theme .theme-toggle:hover {
     line-height: 1.5;
     background: #05070c !important;
     color: #abb2bf !important; /* Fix light-theme text color inheritance bug */
+    overflow-x: auto;
+}
+
+.visual-body pre {
+    margin: 0;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.hero-visual {
+    min-width: 0;
 }
 
 .json-key { color: #80cbc4; }
@@ -1025,6 +1102,11 @@ html.light-theme .theme-toggle:hover {
     height: 20px;
 }
 
+.contact-info-card > div {
+    min-width: 0;
+}
+
+.contact-info-card h3,
 .contact-info-card h4 {
     font-size: 15px;
     color: var(--text-muted);
@@ -1036,6 +1118,8 @@ html.light-theme .theme-toggle:hover {
 .info-link {
     font-size: 16px;
     font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .info-link:hover {
@@ -1138,10 +1222,48 @@ html.light-theme .theme-toggle:hover {
     color: var(--text-muted);
 }
 
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-maintainer-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer-maintainer-note i {
+    width: 14px;
+    height: 14px;
+    color: var(--accent-cyan);
+    flex-shrink: 0;
+}
+
+.footer-maintainer-note strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.footer-maintainer-note:hover {
+    color: var(--accent-cyan);
+}
+
+.footer-maintainer-note:hover strong {
+    color: var(--accent-cyan);
+}
+
 .footer-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
 }
 
 .footer-links a,
@@ -1369,22 +1491,25 @@ html.light-theme .theme-toggle:hover {
         left: -100%;
         width: 100%;
         height: calc(100vh - 80px);
+        height: calc(100dvh - 80px);
         background: var(--bg-secondary);
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        gap: 40px;
-        padding: 60px 40px;
+        gap: 32px;
+        padding: 48px 40px;
         transition: var(--transition-normal);
         z-index: 99;
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         overflow-y: auto;
+        border-top: 1px solid var(--border-glass);
     }
     
     .navbar.scrolled .nav-menu {
         top: 70px;
         height: calc(100vh - 70px);
+        height: calc(100dvh - 70px);
     }
     
     .nav-menu.open {
@@ -1392,7 +1517,7 @@ html.light-theme .theme-toggle:hover {
     }
     
     .mobile-toggle {
-        display: block;
+        display: inline-flex;
     }
     
     .btn-nav-download {
@@ -1475,6 +1600,10 @@ html.light-theme .theme-toggle:hover {
         gap: 20px;
         text-align: center;
     }
+
+    .footer-brand {
+        align-items: center;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1488,6 +1617,11 @@ html.light-theme .theme-toggle:hover {
 
     .hero-title {
         font-size: 32px;
+    }
+
+    .nav-logo {
+        font-size: 18px;
+        white-space: nowrap;
     }
 
     .visual-body {
@@ -1904,29 +2038,6 @@ html.light-theme .agent-avatar-ring {
     margin-bottom: 0;
 }
 
-/* Subtle maintainer attribution footer */
-.homelab-maintainer-note {
-    margin-top: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--text-muted);
-    font-style: italic;
-}
-
-.homelab-maintainer-note i {
-    width: 15px;
-    height: 15px;
-    color: var(--accent-cyan);
-}
-
-.homelab-maintainer-note strong {
-    color: var(--text-secondary);
-    font-style: normal;
-}
-
 /* Active Glowing Green Status Rings */
 .status-ring {
     position: relative;
@@ -2044,22 +2155,257 @@ html.light-theme .agent-avatar-ring {
     }
 }
 
-/* Interactive Cursor Glow */
-.cursor-glow {
-    position: fixed;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(0, 242, 254, 0.05) 0%, rgba(79, 172, 254, 0.01) 40%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-    mix-blend-mode: screen;
-    opacity: 0;
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+/* GitHub Activity & Contributions Section */
+.github-profile-link {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(var(--accent-cyan-rgb), 0.45);
+    transition: border-color var(--transition-fast);
 }
 
+.github-profile-link:hover {
+    border-bottom-color: var(--accent-cyan);
+}
 
+.github-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.github-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.github-stat-card {
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.github-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: rgba(var(--accent-cyan-rgb), 0.1);
+    border: 1px solid rgba(var(--accent-cyan-rgb), 0.2);
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.github-stat-icon i {
+    width: 20px;
+    height: 20px;
+}
+
+.github-stat-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.github-stat-value {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+.github-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+}
+
+.github-activity-card {
+    padding: 28px 32px;
+}
+
+.github-activity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.github-activity-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent-cyan);
+}
+
+.github-activity-title-wrap i {
+    width: 20px;
+    height: 20px;
+}
+
+.github-activity-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.github-view-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    text-decoration: none;
+}
+
+.github-view-all:hover {
+    text-decoration: underline;
+}
+
+.github-event-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.github-event-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+html.light-theme .github-event-item {
+    background: rgba(15, 23, 42, 0.02);
+}
+
+.github-event-item:hover {
+    border-color: rgba(var(--accent-cyan-rgb), 0.35);
+    background: rgba(var(--accent-cyan-rgb), 0.04);
+}
+
+.github-event-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(var(--accent-cyan-rgb), 0.1);
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.github-event-icon i {
+    width: 16px;
+    height: 16px;
+}
+
+.github-event-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.github-event-action {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.github-event-repo {
+    font-size: 13px;
+    font-family: monospace;
+    color: var(--accent-cyan);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.github-event-repo:hover {
+    text-decoration: underline;
+}
+
+.github-event-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.github-loading-card,
+.github-fallback-card {
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    color: var(--text-secondary);
+}
+
+.github-loading-card i,
+.github-fallback-card i {
+    width: 28px;
+    height: 28px;
+    color: var(--accent-cyan);
+}
+
+.github-empty-state {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px 0;
+}
+
+@media (max-width: 1024px) {
+    .github-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .github-activity-card {
+        padding: 22px 20px;
+    }
+
+    .container-card-header {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .github-stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .github-event-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .github-event-time {
+        width: 100%;
+        padding-left: 48px;
+    }
+}
 
 /* Monospace Typist blinking cursor */
 .cursor-blink {
@@ -2074,11 +2420,6 @@ html.light-theme .agent-avatar-ring {
 }
 
 /* Button Shimmer Effect */
-.btn-primary {
-    position: relative;
-    overflow: hidden;
-}
-
 .btn-primary::after {
     content: '';
     position: absolute;
@@ -2102,14 +2443,8 @@ html.light-theme .agent-avatar-ring {
     100% { transform: translate(30%, 30%) rotate(45deg); }
 }
 
-/* Card Tilt/Pulse micro-interactions */
-.glass-card:hover {
-    border-color: var(--border-glass-active);
-    transform: translateY(-6px) scale(1.01);
-}
-
 .project-card:hover {
-    border-color: rgba(0, 242, 254, 0.35);
+    border-color: rgba(var(--accent-cyan-rgb), 0.35);
 }
 
 /* Prevent container-card and homelab-host-card from getting aggressive scale */
@@ -2132,8 +2467,10 @@ html.light-theme .agent-avatar-ring {
 }
 
 @media (pointer: fine) {
-    /* Hide default cursor on desktop */
-    *, *:hover {
+    /* Only hide native cursor once JS activates the custom cursor */
+    html.custom-cursor-active,
+    html.custom-cursor-active *,
+    html.custom-cursor-active *:hover {
         cursor: none !important;
     }
     
@@ -2151,7 +2488,7 @@ html.light-theme .agent-avatar-ring {
         width: 40px;
         height: 40px;
         border: 2px solid var(--accent-cyan);
-        background-color: rgba(0, 242, 254, 0);
+        background-color: rgba(var(--accent-cyan-rgb), 0);
         opacity: 0.5;
         transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
@@ -2160,15 +2497,25 @@ html.light-theme .agent-avatar-ring {
     .cursor-outline.hovered {
         width: 50px;
         height: 50px;
-        background-color: rgba(0, 242, 254, 0.15);
+        background-color: rgba(var(--accent-cyan-rgb), 0.15);
         border-color: var(--accent-cyan);
         opacity: 1;
-        box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        box-shadow: 0 0 15px rgba(var(--accent-cyan-rgb), 0.3);
     }
     
     .cursor-dot.hovered {
         width: 4px;
         height: 4px;
         background-color: var(--accent-blue);
+    }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
