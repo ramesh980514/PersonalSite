@@ -1,9 +1,8 @@
 // GitHub Public Activity & Profile Stats Feed (XSS-safe, cached, rate-limit resilient)
 (function () {
     const GITHUB_USERNAME = "ramesh980514";
-    const CACHE_KEY = `gh_activity_${GITHUB_USERNAME}_v2`;
+    const CACHE_KEY = `gh_activity_${GITHUB_USERNAME}_v3`;
     const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
-    const MAX_EVENTS = 6;
 
     const EVENT_META = {
         PushEvent: { icon: "git-commit-horizontal", label: "Pushed commits" },
@@ -116,87 +115,21 @@
     function renderDashboard(feed, profile, events) {
         feed.textContent = "";
 
-        // Stats Row
-        if (profile && typeof profile === "object") {
-            const statsRow = createEl("div", "github-stats-row");
-            const recentCommits = events.reduce((sum, ev) => {
-                if (ev?.type !== "PushEvent") return sum;
-                const count = Array.isArray(ev?.payload?.commits)
-                    ? ev.payload.commits.length
-                    : (ev?.payload?.size || 1);
-                return sum + count;
-            }, 0);
+        const statsRow = createEl("div", "github-stats-row");
+        const recentCommits = events.reduce((sum, ev) => {
+            if (ev?.type !== "PushEvent") return sum;
+            const count = Array.isArray(ev?.payload?.commits)
+                ? ev.payload.commits.length
+                : (ev?.payload?.size || 1);
+            return sum + count;
+        }, 0);
 
-            statsRow.appendChild(buildStatCard("book-marked", profile.public_repos ?? 0, "Public Repos"));
-            statsRow.appendChild(buildStatCard("users", profile.followers ?? 0, "Followers"));
-            statsRow.appendChild(buildStatCard("git-commit-horizontal", recentCommits, "Recent Commits"));
-            statsRow.appendChild(buildStatCard("activity", events.length, "Public Events"));
-            feed.appendChild(statsRow);
-        }
+        statsRow.appendChild(buildStatCard("book-marked", profile?.public_repos ?? "—", "Public Repos"));
+        statsRow.appendChild(buildStatCard("users", profile?.followers ?? "—", "Followers"));
+        statsRow.appendChild(buildStatCard("git-commit-horizontal", recentCommits, "Recent Commits"));
+        statsRow.appendChild(buildStatCard("activity", events.length, "Public Events"));
+        feed.appendChild(statsRow);
 
-        // Recent Activity Card
-        const activityCard = createEl("div", "glass-card github-activity-card");
-        const header = createEl("div", "github-activity-header");
-        const titleWrap = createEl("div", "github-activity-title-wrap");
-        const headerIcon = document.createElement("i");
-        headerIcon.setAttribute("data-lucide", "activity");
-        headerIcon.setAttribute("aria-hidden", "true");
-        titleWrap.appendChild(headerIcon);
-        titleWrap.appendChild(createEl("h3", "github-activity-title", "Recent Public Activity"));
-
-        const profileLink = createEl("a", "github-view-all", "View all on GitHub →");
-        profileLink.href = `https://github.com/${GITHUB_USERNAME}`;
-        profileLink.target = "_blank";
-        profileLink.rel = "noopener noreferrer";
-
-        header.appendChild(titleWrap);
-        header.appendChild(profileLink);
-        activityCard.appendChild(header);
-
-        const visibleEvents = events.slice(0, MAX_EVENTS);
-        if (visibleEvents.length === 0) {
-            activityCard.appendChild(
-                createEl("p", "github-empty-state", "No recent public events in the last 90 days.")
-            );
-        } else {
-            const list = createEl("ul", "github-event-list");
-            visibleEvents.forEach((event) => {
-                const { icon: iconName, detail } = describeEvent(event);
-                const repoName = event?.repo?.name;
-                const item = createEl("li", "github-event-item");
-
-                const iconBox = createEl("span", "github-event-icon");
-                const evIcon = document.createElement("i");
-                evIcon.setAttribute("data-lucide", iconName);
-                evIcon.setAttribute("aria-hidden", "true");
-                iconBox.appendChild(evIcon);
-
-                const body = createEl("div", "github-event-body");
-                body.appendChild(createEl("span", "github-event-action", detail));
-
-                if (isSafeRepoName(repoName)) {
-                    const repoLink = createEl("a", "github-event-repo", repoName);
-                    repoLink.href = `https://github.com/${repoName}`;
-                    repoLink.target = "_blank";
-                    repoLink.rel = "noopener noreferrer";
-                    body.appendChild(repoLink);
-                }
-
-                const timeEl = createEl(
-                    "span",
-                    "github-event-time",
-                    formatRelativeTime(event?.created_at)
-                );
-
-                item.appendChild(iconBox);
-                item.appendChild(body);
-                if (timeEl.textContent) item.appendChild(timeEl);
-                list.appendChild(item);
-            });
-            activityCard.appendChild(list);
-        }
-
-        feed.appendChild(activityCard);
         if (typeof lucide !== "undefined") {
             lucide.createIcons();
         }
