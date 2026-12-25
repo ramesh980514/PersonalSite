@@ -36,15 +36,48 @@ document.addEventListener("DOMContentLoaded", () => {
         lucide.createIcons();
     }
 
-    // 2. Navbar Scrolling Effects
+    // 2. Unified rAF-throttled Scroll Handler (Navbar shrink + Scroll Spy)
     const navbar = document.getElementById("navbar");
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add("scrolled");
-        } else {
-            navbar.classList.remove("scrolled");
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+    let scrollTicking = false;
+
+    function updateOnScroll() {
+        const scrollPosition = window.scrollY;
+
+        if (navbar) {
+            navbar.classList.toggle("scrolled", scrollPosition > 50);
         }
-    });
+
+        let currentSectionId = "";
+        const isAtBottom = (window.innerHeight + scrollPosition) >= (document.documentElement.scrollHeight - 10);
+
+        if (isAtBottom && sections.length > 0) {
+            currentSectionId = sections[sections.length - 1].getAttribute("id") || "";
+        } else {
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSectionId = section.getAttribute("id") || "";
+                }
+            });
+        }
+
+        if (currentSectionId) {
+            navLinks.forEach(link => {
+                link.classList.toggle("active", link.getAttribute("href") === `#${currentSectionId}`);
+            });
+        }
+        scrollTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateOnScroll);
+        }
+    }, { passive: true });
 
     // 3. Mobile Navigation Drawer Menu Toggle
     const mobileToggle = document.getElementById("mobileToggle");
@@ -64,64 +97,45 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Close mobile menu when clicking nav links
-        const navLinks = document.querySelectorAll(".nav-link");
         navLinks.forEach(link => {
             link.addEventListener("click", () => {
-                navMenu.classList.remove("open");
-                mobileToggle.setAttribute("aria-expanded", "false");
-                mobileToggle.innerHTML = '<i data-lucide="menu" aria-hidden="true"></i>';
-                if (typeof lucide !== "undefined") {
-                    lucide.createIcons();
+                if (navMenu.classList.contains("open")) {
+                    navMenu.classList.remove("open");
+                    mobileToggle.setAttribute("aria-expanded", "false");
+                    mobileToggle.innerHTML = '<i data-lucide="menu" aria-hidden="true"></i>';
+                    if (typeof lucide !== "undefined") {
+                        lucide.createIcons();
+                    }
                 }
             });
         });
     }
 
-    // 4. Scroll Reveal Animations (Intersection Observer)
+    // 4. Scroll Reveal Animations (respects prefers-reduced-motion)
     const fadeElements = document.querySelectorAll(".fade-in-up");
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-    };
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const scrollObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("appear");
-                observer.unobserve(entry.target); // Stop observing once animate is done
-            }
-        });
-    }, observerOptions);
-
-    fadeElements.forEach(element => {
-        scrollObserver.observe(element);
-    });
-
-    // 5. Scroll Spy: Highlight Active Nav Link
-    const sections = document.querySelectorAll("section");
-    const navLinks = document.querySelectorAll(".nav-link");
-
-    window.addEventListener("scroll", () => {
-        let currentSectionId = "";
-        const scrollPosition = window.scrollY;
-        const isAtBottom = (window.innerHeight + scrollPosition) >= (document.documentElement.scrollHeight - 10);
-
-        if (isAtBottom && sections.length > 0) {
-            currentSectionId = sections[sections.length - 1].getAttribute("id");
-        } else {
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 120;
-                const sectionHeight = section.offsetHeight;
-                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                    currentSectionId = section.getAttribute("id");
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+        fadeElements.forEach(el => el.classList.add("appear"));
+    } else {
+        const scrollObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("appear");
+                    observer.unobserve(entry.target);
                 }
             });
-        }
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
 
-        navLinks.forEach(link => {
-            link.classList.remove("active");
-            if (link.getAttribute("href") === `#${currentSectionId}`) {
-                link.classList.add("active");
+        fadeElements.forEach(element => scrollObserver.observe(element));
+    }
+
+    // 5. Keyboard activation for interactive project cards
+    document.querySelectorAll(".project-card[data-project-id]").forEach(card => {
+        card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openProjectModal(card.getAttribute("data-project-id"));
             }
         });
     });
@@ -130,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initCustomCursor();
     initTypingAnimation();
     initThemeToggle();
+    updateOnScroll();
 });
 
 // Helper to prevent DOM injection vulnerabilities
@@ -154,6 +169,7 @@ function openProjectModal(projectId) {
 
     const modal = document.getElementById("projectModal");
     const modalBody = document.getElementById("modalBody");
+    if (!modal || !modalBody) return;
 
     // Save active element to return focus later
     lastFocusedElement = document.activeElement;
@@ -211,22 +227,41 @@ function openProjectModal(projectId) {
 
 function closeProjectModal() {
     const modal = document.getElementById("projectModal");
-    if (modal.classList.contains("hidden")) return;
+    if (!modal || modal.classList.contains("hidden")) return;
 
     modal.classList.add("hidden");
-    // Enable scrolling on body
-    document.body.style.overflow = "auto";
+    // Restore default body overflow
+    document.body.style.overflow = "";
 
     // Return focus to the element that triggered the modal
-    if (lastFocusedElement) {
+    if (lastFocusedElement && lastFocusedElement.isConnected && typeof lastFocusedElement.focus === "function") {
         lastFocusedElement.focus();
     }
+    lastFocusedElement = null;
 }
 
-// Close modal when pressing 'Escape' key
+// Close modal on 'Escape' and trap Tab focus inside the open dialog
 window.addEventListener("keydown", (e) => {
+    const modal = document.getElementById("projectModal");
+    if (!modal || modal.classList.contains("hidden")) return;
+
     if (e.key === "Escape") {
         closeProjectModal();
+        return;
+    }
+
+    if (e.key === "Tab") {
+        const focusable = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 });
 
@@ -239,18 +274,20 @@ async function handleFormSubmit(event) {
     const successMsg = document.getElementById("formSuccessMessage");
     const errorMsg = document.getElementById("formErrorMessage");
     const errorText = document.getElementById("formErrorText");
+    if (!form || !submitBtn || !successMsg || !errorMsg || !errorText) return;
 
     // Hide any previously shown feedback messages
     successMsg.classList.add("hidden");
     errorMsg.classList.add("hidden");
 
     // Show loading state on button
-    submitBtn.innerHTML = 'Sending... <i data-lucide="loader" style="animation: spin 1s linear infinite;"></i>';
+    submitBtn.innerHTML = 'Sending... <i data-lucide="loader" aria-hidden="true" style="animation: spin 1s linear infinite;"></i>';
     submitBtn.disabled = true;
     if (typeof lucide !== "undefined") {
         lucide.createIcons();
     }
 
+    let succeeded = false;
     try {
         const formData = new FormData(form);
         const response = await fetch("https://api.web3forms.com/submit", {
@@ -258,61 +295,88 @@ async function handleFormSubmit(event) {
             body: formData
         });
 
-        const data = await response.json();
+        let data = null;
+        try {
+            data = await response.json();
+        } catch {
+            data = null;
+        }
 
-        if (data.success === true) {
-            // Success: reset form, hide it, show success banner
+        if (response.ok && data && data.success === true) {
+            succeeded = true;
             form.reset();
             form.classList.add("hidden");
             successMsg.classList.remove("hidden");
+            successMsg.focus();
+        } else {
+            const message = (data && data.message) || "Submission failed. Please try again or email me directly at ramesh980514@gmail.com.";
+            errorText.textContent = message;
+            errorMsg.classList.remove("hidden");
+            errorMsg.focus();
+        }
+    } catch (err) {
+        errorText.textContent = "A network error occurred. Please check your connection and try again, or email ramesh980514@gmail.com directly.";
+        errorMsg.classList.remove("hidden");
+        errorMsg.focus();
+    } finally {
+        if (!succeeded) {
+            submitBtn.innerHTML = 'Send Message <i data-lucide="send" aria-hidden="true"></i>';
+            submitBtn.disabled = false;
             if (typeof lucide !== "undefined") {
                 lucide.createIcons();
             }
-        } else {
-            // API returned a failure response
-            const message = data.message || "Submission failed. Please try again or email me directly at ramesh980514@gmail.com.";
-            errorText.textContent = message;
-            errorMsg.classList.remove("hidden");
-        }
-    } catch (err) {
-        // Network or unexpected error
-        errorText.textContent = "A network error occurred. Please check your connection and try again, or email ramesh980514@gmail.com directly.";
-        errorMsg.classList.remove("hidden");
-    } finally {
-        // Restore submit button state regardless of outcome
-        submitBtn.innerHTML = 'Send Message <i data-lucide="send"></i>';
-        submitBtn.disabled = false;
-        if (typeof lucide !== "undefined") {
-            lucide.createIcons();
         }
     }
 }
 
-// 8. Interactive Custom Cursor Trail
+// 8. Interactive Custom Cursor Trail (only activates on real fine-pointer movement)
 function initCustomCursor() {
     const cursorDot = document.querySelector(".cursor-dot");
     const cursorOutline = document.querySelector(".cursor-outline");
-    
     if (!cursorDot || !cursorOutline) return;
 
-    // Hide on start to prevent sudden jump/pop
     cursorDot.style.opacity = "0";
     cursorOutline.style.opacity = "0";
 
     const hasMouse = window.matchMedia("(pointer: fine)").matches;
-    if (!hasMouse) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!hasMouse || prefersReducedMotion) return;
 
     let mouseX = 0;
     let mouseY = 0;
     let outlineX = 0;
     let outlineY = 0;
     let hasMoved = false;
+    let rafId = null;
+
+    function animateOutline() {
+        const dx = mouseX - outlineX;
+        const dy = mouseY - outlineY;
+        outlineX += dx * 0.15;
+        outlineY += dy * 0.15;
+
+        cursorOutline.style.left = `${outlineX}px`;
+        cursorOutline.style.top = `${outlineY}px`;
+
+        if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+            rafId = requestAnimationFrame(animateOutline);
+        } else {
+            rafId = null;
+        }
+    }
+
+    function scheduleFrame() {
+        if (rafId === null) {
+            rafId = requestAnimationFrame(animateOutline);
+        }
+    }
 
     window.addEventListener("mousemove", (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
 
         if (!hasMoved) {
+            document.documentElement.classList.add("custom-cursor-active");
             cursorDot.style.opacity = "1";
             cursorOutline.style.opacity = "0.5";
             outlineX = mouseX;
@@ -320,36 +384,17 @@ function initCustomCursor() {
             hasMoved = true;
         }
 
-        // Immediate position for the dot
         cursorDot.style.left = `${mouseX}px`;
         cursorDot.style.top = `${mouseY}px`;
-    });
+        scheduleFrame();
+    }, { passive: true });
 
-    // Smooth trail using requestAnimationFrame
-    function animateOutline() {
-        const lerpFactor = 0.15;
-        outlineX += (mouseX - outlineX) * lerpFactor;
-        outlineY += (mouseY - outlineY) * lerpFactor;
-        
-        cursorOutline.style.left = `${outlineX}px`;
-        cursorOutline.style.top = `${outlineY}px`;
-        
-        requestAnimationFrame(animateOutline);
-    }
-    requestAnimationFrame(animateOutline);
-
-    // Hover animations using event delegation
     document.addEventListener("mouseover", (e) => {
-        if (e.target.closest("a, button, .project-card, input, textarea, select")) {
-            cursorOutline.classList.add("hovered");
-            cursorDot.classList.add("hovered");
-        } else {
-            cursorOutline.classList.remove("hovered");
-            cursorDot.classList.remove("hovered");
-        }
+        const interactive = e.target.closest("a, button, .project-card, input, textarea, select");
+        cursorOutline.classList.toggle("hovered", Boolean(interactive));
+        cursorDot.classList.toggle("hovered", Boolean(interactive));
     });
 
-    // Hide cursor when leaving the window
     document.addEventListener("mouseleave", () => {
         cursorDot.style.opacity = "0";
         cursorOutline.style.opacity = "0";
@@ -363,10 +408,11 @@ function initCustomCursor() {
     });
 }
 
-// 10. Dynamic Role Typist Animation
+// 10. Dynamic Role Typist Animation (respects prefers-reduced-motion)
 function initTypingAnimation() {
     const typingElement = document.getElementById("typingRole");
     if (!typingElement) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const roles = [
         "Software Dev Engineer",
