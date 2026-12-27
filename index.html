@@ -279,6 +279,24 @@
                     <p class="section-subtitle">Categorized skills acquired through 5.4+ years of enterprise engineering.</p>
                 </div>
                 
+                <!-- Gamified Real-Time Code Proficiency Hexagon Grid -->
+                <div class="hexagon-grid-container" style="margin-bottom: 48px;">
+                    <div class="glass-card" style="padding: 28px; text-align: center;">
+                        <h3 style="font-size: 18px; margin-bottom: 8px; color: var(--accent-cyan); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i data-lucide="hexagon" style="width: 20px; height: 20px;"></i> Interactive Code Proficiency Honeycomb Grid
+                        </h3>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Hover or tap any proficiency hex node to inspect enterprise experience metrics & core impact.</p>
+                        <div id="hexGrid" class="hex-grid-nodes" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 900px; margin: 0 auto;"></div>
+                        <div id="hexDetailCard" style="margin-top: 20px; padding: 16px; border-radius: 8px; background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.2); display: none; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <h4 id="hexDetailTitle" style="font-size: 16px; color: var(--text-primary); font-weight: 600;"></h4>
+                                <span id="hexDetailExp" style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; background: rgba(0, 242, 254, 0.15); color: var(--accent-cyan);"></span>
+                            </div>
+                            <p id="hexDetailDesc" style="font-size: 13px; color: var(--text-secondary); margin: 0;"></p>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="skills-grid">
                     <!-- Category 1: Desktop & Backend Core -->
                     <div class="glass-card skill-card-group fade-in-up">
@@ -877,5 +895,6 @@
     <!-- Script Referencing -->
     <script defer src="assets/js/app.js"></script>
     <script defer src="assets/js/github-activity.js"></script>
+    <script defer src="assets/js/hexagon-grid.js"></script>
 </body>
 </html>
