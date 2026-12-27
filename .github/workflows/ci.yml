@@ -42,7 +42,7 @@ jobs:
       - name: Run Link Checker
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --exclude "api.web3forms.com" --exclude "RameshResumeV9.pdf" --exclude "LICENSE" "*.html" "assets/**/*.js" "README.md"
+          args: --verbose --no-progress --exclude "api.web3forms.com" --exclude "api.github.com" --exclude "RameshResumeV9.pdf" --exclude "LICENSE" "*.html" "assets/**/*.js" "README.md"
 
   # 3. Functional E2E Tests (Playwright)
   e2e-testing:
