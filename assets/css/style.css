@@ -800,6 +800,42 @@ html.light-theme .theme-toggle:hover {
     font-weight: 600;
 }
 
+/* Hexagon Grid */
+.hex-grid-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.hex-node {
+    width: 90px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: 10px;
+}
+
+.hex-node:hover {
+    background: rgba(0, 242, 254, 0.15);
+    border-color: var(--accent-cyan);
+    transform: translateY(-5px);
+}
+
+.hex-node span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
 /* Skills Section */
 .skills-grid {
     display: grid;
