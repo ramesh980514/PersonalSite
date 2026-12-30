@@ -427,6 +427,65 @@
             </div>
         </section>
 
+        <!-- C# Code Execution Playground Section -->
+        <section id="codePlayground" class="code-playground-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Interactive Sandbox</span>
+                    <h2 class="section-title">Real-Time C# Code Execution Playground</h2>
+                    <p class="section-subtitle">Test .NET snippets, LINQ queries, and async routines instantly in the browser.</p>
+                </div>
+                
+                <div class="glass-card playground-card fade-in-up">
+                    <div class="playground-toolbar">
+                        <div class="toolbar-left">
+                            <label for="codeSampleSelect" class="sr-only">Select C# Sample</label>
+                            <select id="codeSampleSelect" class="playground-select" aria-label="Select C# Sample">
+                                <option value="hello">Hello World (.NET 9)</option>
+                                <option value="linq">LINQ Skill Filter</option>
+                                <option value="async">Async Stark Pipeline</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <span id="playgroundStatus" class="badge badge-secondary">Ready</span>
+                            <button id="clearCodeBtn" class="btn btn-secondary btn-sm">
+                                <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset
+                            </button>
+                            <button id="runCodeBtn" class="btn btn-primary btn-sm">
+                                <i data-lucide="play" aria-hidden="true"></i> Run Code
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="playground-editor-grid">
+                        <div class="editor-pane">
+                            <div class="pane-header">
+                                <span>Program.cs</span>
+                                <span class="pane-lang">C# 12 / .NET 9</span>
+                            </div>
+                            <textarea id="csharpCodeInput" class="code-textarea" spellcheck="false">using System;
+
+public class Program
+{
+    public static void Main()
+    {
+        Console.WriteLine("Hello from Ramesh's .NET Stark Playground!");
+        Console.WriteLine($"Current Machine: HP Victus RTX 3050 | .NET 9.0");
+    }
+}</textarea>
+                        </div>
+                        <div class="output-pane">
+                            <div class="pane-header">
+                                <span>Execution Output</span>
+                                <span class="pane-status">stdout</span>
+                            </div>
+                            <pre id="playgroundOutput" class="output-console">// Click 'Run Code' to execute C# snippet in browser sandbox...</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Homelab Section -->
         <section id="homelab" class="homelab-section section-padding">
             <div class="container">
